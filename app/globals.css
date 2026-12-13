@@ -1,0 +1,387 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Type scale — hero 48px → tiny 10px, locked line-height + tracking */
+  --text-hero: 4rem;
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -1.2px;
+  --text-section: 2.25rem;
+  --text-section--line-height: 1.17;
+  --text-card-title: 3rem;
+  --text-card-title--line-height: 1.1;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.35;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0.18px;
+  --text-body-std: 1rem;
+  --text-body-std--line-height: 1.5;
+  --text-body-std--letter-spacing: 0.16px;
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1.47;
+  --text-nav--letter-spacing: 0.15px;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.14px;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.38;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.33;
+  --text-tiny: 0.625rem;
+  --text-tiny--line-height: 1.6;
+}
+
+/* Light — neutral surfaces, SaasHangar coral brand primary + periwinkle bay-light */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.01 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 255);
+  --primary: oklch(0.64 0.17 32);
+  --primary-foreground: oklch(0.99 0.01 60);
+  --secondary: oklch(0.97 0.005 255);
+  --secondary-foreground: oklch(0.24 0.02 255);
+  --muted: oklch(0.97 0.005 255);
+  --muted-foreground: oklch(0.53 0.015 258);
+  --accent: oklch(0.96 0.02 40);
+  --accent-foreground: oklch(0.24 0.02 255);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.6 0.13 155);
+  --success-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.006 255);
+  --input: oklch(0.91 0.006 255);
+  --ring: oklch(0.64 0.17 32);
+  --bay-light: oklch(0.58 0.13 262);
+  --chart-1: oklch(0.64 0.17 32);
+  --chart-2: oklch(0.6 0.13 200);
+  --chart-3: oklch(0.55 0.12 262);
+  --chart-4: oklch(0.72 0.15 50);
+  --chart-5: oklch(0.5 0.1 220);
+  --sidebar: oklch(0.98 0.004 255);
+  --sidebar-foreground: oklch(0.18 0.01 255);
+  --sidebar-primary: oklch(0.64 0.17 32);
+  --sidebar-primary-foreground: oklch(0.99 0.01 60);
+  --sidebar-accent: oklch(0.96 0.02 40);
+  --sidebar-accent-foreground: oklch(0.24 0.02 255);
+  --sidebar-border: oklch(0.91 0.006 255);
+  --sidebar-ring: oklch(0.64 0.17 32);
+}
+
+/* Dark — the hangar: near-black neutral bay, coral CTA accent, periwinkle bay-light */
+.dark {
+  --background: oklch(0.15 0.008 255);
+  --foreground: oklch(0.95 0.006 250);
+  --card: oklch(0.19 0.01 255);
+  --card-foreground: oklch(0.95 0.006 250);
+  --popover: oklch(0.18 0.01 255);
+  --popover-foreground: oklch(0.95 0.006 250);
+  --primary: oklch(0.72 0.16 34);
+  --primary-foreground: oklch(0.2 0.02 40);
+  --secondary: oklch(0.27 0.012 255);
+  --secondary-foreground: oklch(0.95 0.006 250);
+  --muted: oklch(0.26 0.012 255);
+  --muted-foreground: oklch(0.71 0.012 258);
+  --accent: oklch(0.29 0.02 40);
+  --accent-foreground: oklch(0.95 0.006 250);
+  --destructive: oklch(0.64 0.2 18);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.7 0.14 158);
+  --success-foreground: oklch(0.16 0.02 160);
+  --border: oklch(0.3 0.01 255);
+  --input: oklch(0.32 0.01 255);
+  --ring: oklch(0.72 0.16 34);
+  --bay-light: oklch(0.74 0.1 260);
+  --chart-1: oklch(0.72 0.16 34);
+  --chart-2: oklch(0.7 0.1 200);
+  --chart-3: oklch(0.74 0.1 260);
+  --chart-4: oklch(0.8 0.14 50);
+  --chart-5: oklch(0.6 0.1 220);
+  --sidebar: oklch(0.18 0.01 255);
+  --sidebar-foreground: oklch(0.95 0.006 250);
+  --sidebar-primary: oklch(0.72 0.16 34);
+  --sidebar-primary-foreground: oklch(0.2 0.02 40);
+  --sidebar-accent: oklch(0.27 0.012 255);
+  --sidebar-accent-foreground: oklch(0.95 0.006 250);
+  --sidebar-border: oklch(0.3 0.01 255);
+  --sidebar-ring: oklch(0.72 0.16 34);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  /* Tailwind v4 dropped the UA default cursor:pointer on interactive elements. Restore it. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  label[for],
+  summary,
+  [data-slot='select-trigger'],
+  [data-slot='dropdown-menu-trigger'] {
+    cursor: pointer;
+  }
+}
+
+/* ── Hangar atmosphere: motion + glow ─────────────────────────── */
+@keyframes hangar-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hangar-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}
+
+/* corner bay-lights: brighter pulse mounted at the edges */
+@keyframes hangar-corner {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.1);
+  }
+}
+
+/* spotlight from the bay doors, slowly sweeping */
+@keyframes hangar-sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-3deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translateX(-50%) rotate(3deg);
+    opacity: 0.24;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: hangar-fade-up 0.8s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+  }
+  .animate-glow {
+    animation: hangar-glow 8s ease-in-out infinite;
+  }
+  .animate-corner {
+    animation: hangar-corner 6s ease-in-out infinite;
+  }
+  .spotlight {
+    transform-origin: 50% 0%;
+    transform: translateX(-50%);
+    animation: hangar-sway 16s ease-in-out infinite;
+  }
+  /* rim light — dark letter body, a bright lit edge gives it its shape */
+  .rim-light {
+    color: oklch(0.21 0.02 232);
+    -webkit-text-fill-color: oklch(0.21 0.02 232);
+    -webkit-text-stroke: 1px oklch(0.88 0.015 220);
+    text-shadow: 0 1px 1px oklch(0 0 0 / 0.5);
+  }
+  .rim-primary {
+    color: oklch(0.22 0.03 232);
+    -webkit-text-fill-color: oklch(0.22 0.03 232);
+    -webkit-text-stroke: 1px var(--primary);
+    text-shadow: 0 0 6px oklch(0.8 0.13 200 / 0.25);
+  }
+  /* serif display face for headlines (Fraunces) */
+  .font-display {
+    font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* molten-lava CTA — gradient rotates 10deg on hover */
+  .cta-coral {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: transparent;
+    color: oklch(0.25 0.05 45);
+    transition: box-shadow 0.28s ease;
+  }
+  .cta-coral::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    background: linear-gradient(120deg, rgb(175, 61, 29), rgb(255, 170, 80) 60%, rgb(167, 50, 24));
+    transition: transform 0.9s ease-in-out;
+  }
+  .cta-coral:hover::before {
+    transform: rotate(10deg);
+  }
+  .cta-coral:hover {
+    box-shadow: 0 0 28px -6px rgb(255, 140, 60);
+  }
+
+  /* card that lifts + ignites a cyan edge on hover */
+  .hangar-card {
+    transition:
+      transform 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+  .hangar-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 14px 44px -18px var(--primary);
+  }
+
+  /* primary CTA picks up a bay-light bloom on hover */
+  .glow-cta {
+    transition:
+      box-shadow 0.28s ease,
+      transform 0.12s ease;
+  }
+  .glow-cta:hover {
+    box-shadow: 0 0 30px -6px var(--primary);
+  }
+
+  /* scroll-reveal: hidden until <Reveal> adds .is-visible */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-glow,
+  .animate-corner,
+  .spotlight {
+    animation: none !important;
+  }
+  .spotlight {
+    opacity: 0.16;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Continuous left-sliding gallery marquee (showcase). Track is duplicated, so -50% = one set. */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-left 45s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Second gallery row — same keyframe, reversed direction + a slower pace for depth. */
+.animate-marquee-rev {
+  animation: marquee-left 55s linear infinite reverse;
+}
+.animate-marquee-rev:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rev {
+    animation: none;
+  }
+}
+
+/* Hero backdrop — slow breathing glow + a drifting secondary orb, behind the gen rig. */
+@keyframes hero-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(1.08); }
+}
+.animate-hero-pulse { animation: hero-pulse 9s ease-in-out infinite; }
+@keyframes hero-drift {
+  0%, 100% { transform: translate(-6%, 0); opacity: 0.25; }
+  50% { transform: translate(6%, 4%); opacity: 0.45; }
+}
+.animate-hero-drift { animation: hero-drift 14s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-pulse, .animate-hero-drift { animation: none; }
+}
